@@ -236,9 +236,31 @@ void dibujarMarcoBloques(int x1, int y1, int x2, int y2, int colorBloque) {
 	color(7);
 }
 
+void limpiarLineaError(int posX, int filaError) {
+	if (filaError >= 0) {
+		gotoxy(posX, filaError);
+		cout << "                                                        ";
+	}
+}
+
+void mostrarErrorMenu(int posX, int filaError, int tecla, int numOpciones) {
+	if (filaError < 0) return;
+	limpiarLineaError(posX, filaError);
+	color(12);
+	gotoxy(posX, filaError);
+	if (tecla >= '0' && tecla <= '9') {
+		cout << "Error: '" << static_cast<char>(tecla) << "' fuera de rango. Elija entre 1 y " << numOpciones << ".";
+	} else if (tecla >= 32 && tecla <= 126) {
+		cout << "Error: '" << static_cast<char>(tecla) << "' no es valida. Use 1-" << numOpciones << " o flechas.";
+	} else {
+		cout << "Error: tecla no valida. Use 1-" << numOpciones << " o flechas + ENTER.";
+	}
+	color(7);
+}
+
 // Permite elegir presionando el numero (1..numOpciones) directamente, o moverse con flechas/WASD y ENTER
 // Retorna: indice elegido basado en 1 (1..numOpciones)
-int seleccionarOpcionFlechas(const char* const opciones[], int numOpciones, int posX, int filaInicio, int colorActivo) {
+int seleccionarOpcionFlechas(const char* const opciones[], int numOpciones, int posX, int filaInicio, int colorActivo, int filaError = -1) {
 	int seleccion = 0;
 	configurarCursor(false);
 	
@@ -264,16 +286,23 @@ int seleccionarOpcionFlechas(const char* const opciones[], int numOpciones, int 
 			int flecha = leerTecla();
 			if (flecha == 72) { // Arriba
 				seleccion = (seleccion - 1 + numOpciones) % numOpciones;
+				limpiarLineaError(posX, filaError);
 			} else if (flecha == 80) { // Abajo
 				seleccion = (seleccion + 1) % numOpciones;
+				limpiarLineaError(posX, filaError);
+			} else {
+				mostrarErrorMenu(posX, filaError, flecha, numOpciones);
 			}
 		} else if (tecla == 'w' || tecla == 'W') {
 			seleccion = (seleccion - 1 + numOpciones) % numOpciones;
+			limpiarLineaError(posX, filaError);
 		} else if (tecla == 's' || tecla == 'S') {
 			seleccion = (seleccion + 1) % numOpciones;
+			limpiarLineaError(posX, filaError);
 		} else if (tecla >= '1' && tecla < '1' + numOpciones) {
 			int elegido = tecla - '1';
 			seleccion = elegido;
+			limpiarLineaError(posX, filaError);
 			for (int i = 0; i < numOpciones; i++) {
 				gotoxy(posX, filaInicio + i);
 				if (i == seleccion) {
@@ -288,7 +317,10 @@ int seleccionarOpcionFlechas(const char* const opciones[], int numOpciones, int 
 			pausaMs(120);
 			return elegido + 1;
 		} else if (tecla == 13) { // ENTER
+			limpiarLineaError(posX, filaError);
 			return seleccion + 1;
+		} else {
+			mostrarErrorMenu(posX, filaError, tecla, numOpciones);
 		}
 	}
 }
@@ -392,6 +424,11 @@ void elegirPersonajesJugadores(char &charJ1, char &charJ2) {
 			int tecla = leerTecla();
 			if (tecla == 0 || tecla == 224) {
 				leerTecla();
+				color(12);
+				gotoxy(14, 18);
+				cout << "Error: tecla especial no valida como simbolo.   ";
+				color(7);
+				pausaMs(900);
 				continue;
 			}
 			
@@ -409,7 +446,7 @@ void elegirPersonajesJugadores(char &charJ1, char &charJ2) {
 			if (!esCaracterJugadorValido(elegido, '\0')) {
 				color(12);
 				gotoxy(14, 18);
-				cout << "Simbolo no valido o reservado. Intente otro.   ";
+				cout << "Error: simbolo no valido o reservado. Intente otro.";
 				color(7);
 				pausaMs(900);
 				continue;
@@ -1488,16 +1525,16 @@ int cargarNivelUnJugador(int nivel, int tipo[], int fijo[], int inicio[], int fi
 											  color(11); cout << charJugador2; color(15);
 											  cout << "]";
 											  
-											  opcion = seleccionarOpcionFlechas(opcionesMenuPrincipal, 7, 14, 8, 10);
-											  
 											  color(8);
-											  gotoxy(14, 16);
+											  gotoxy(14, 17);
 											  cout << "Pulse 1-7 o use flechas + ENTER para elegir";
 											  color(7);
 											  gotoxy(8, 22);
 											  cout << "Records: Laberinto Nv." << recordNivelLaberinto
 											  << " | Snake " << recordPuntosSnake << " pts"
 											  << " | Infinito " << recordPuntosInfinito << " pts";
+											  
+											  opcion = seleccionarOpcionFlechas(opcionesMenuPrincipal, 7, 14, 8, 10, 16);
 											  
 											  switch (opcion) {
 												  case 1:
@@ -1511,9 +1548,9 @@ int cargarNivelUnJugador(int nivel, int tipo[], int fijo[], int inicio[], int fi
 													  gotoxy(calcularCentroX(10, 68, titDuelo), 6);
 													  cout << titDuelo;
 													  color(8);
-													  gotoxy(16, 14);
+													  gotoxy(16, 15);
 													  cout << "Pulse 1-2 o use flechas + ENTER para confirmar";
-													  int mapaElegido = seleccionarOpcionFlechas(mapasDuelo, 2, 16, 9, 11);
+													  int mapaElegido = seleccionarOpcionFlechas(mapasDuelo, 2, 16, 9, 11, 13);
 													  jugarDuelo(mapaElegido, charJugador1, charJugador2);
 													  break;
 												  }
@@ -1528,9 +1565,9 @@ int cargarNivelUnJugador(int nivel, int tipo[], int fijo[], int inicio[], int fi
 													  gotoxy(calcularCentroX(10, 68, titInf), 6);
 													  cout << titInf;
 													  color(8);
-													  gotoxy(16, 14);
+													  gotoxy(16, 15);
 													  cout << "Pulse 1-3 o use flechas + ENTER para confirmar";
-													  int mapaInf = seleccionarOpcionFlechas(mapasInfinito, 3, 16, 9, 14);
+													  int mapaInf = seleccionarOpcionFlechas(mapasInfinito, 3, 16, 9, 14, 13);
 													  jugarModoInfinito(mapaInf, charJugador1, recordPuntosInfinito);
 													  break;
 												  }
