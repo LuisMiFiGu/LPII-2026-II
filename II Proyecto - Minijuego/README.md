@@ -6,7 +6,7 @@ Nexus Maze — Modelo A
 **Luis Torres** — `LT-2008`
 
 **Compatibilidad:** Linux y Windows (consola en C++)
-
+**Link del Vídeo:** https://youtu.be/D_LWzhASIIM?feature=shared
 
 Nexus Maze es un videojuego arcade de consola programado en C++ con una capa de compatibilidad multiplataforma para Linux (`termios` / ANSI) y Windows (`windows.h` / `conio.h`). Cuenta con una pantalla de inicio animada, selección de personajes (por defecto `A` para el Jugador 1 y `2` para el Jugador 2), registro de récords por modo durante la sesión, menú de instrucciones y cuatro modos de juego.
 
