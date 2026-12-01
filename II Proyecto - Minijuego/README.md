@@ -74,3 +74,16 @@ Tabla de pruebas
 12,Modo infinito,Acumular 30 puntos (* tres veces) en cualquier mapa,Genera un nuevo enemigo X (hasta 20) y acelera el movimiento enemigo,Aparece un enemigo adicional X y aumenta la velocidad,Sí
 
 13,Selección de personajes,"Intentar asignar el mismo carácter a J1 y J2 o usar un carácter prohibido (#, M, +, X, *, o, =)",Rechaza el carácter o conserva los símbolos anteriores mostrando aviso,Rechaza símbolos prohibidos/duplicados y conserva símbolos válidos,Sí
+
+
+Ideas para escalar el juego
+
+Persistencia de récords en archivo: Guardar los puntajes máximos y niveles alcanzados en un archivo local (records.txt o .dat) para conservarlos entre ejecuciones, junto con una tabla de top puntajes por modo.
+
+Inteligencia artificial en enemigos y modo 1P vs. CPU: Reemplazar o complementar el rebote simple de los enemigos X con búsqueda de caminos (como BFS o A*) para perseguir al jugador en laberintos, y añadir un rival controlado por IA en el modo Duelo.
+
+Más potenciadores y mecánicas: Agregar escudos temporales, ralentización de enemigos, llaves para abrir puertas específicas o teletransportadores en mapas más grandes.
+
+Generación procedural de laberintos y niveles configurables: Implementar algoritmos como Recursive Backtracker o Prim para generar laberintos nuevos en cada partida y cargar mapas/niveles desde archivos externos sin recompilar.
+
+Refactorización modular y red: Separar la lógica del juego, renderizado y entrada en módulos/clases (.h / .cpp) y, a futuro, explorar multijugador en red mediante sockets.
