@@ -3,7 +3,7 @@ Nexus Maze — Modelo A
 **Modelo:** Modelo A (Laberinto arcade: un jugador, duelo, serpiente e infinito)
 **Integrantes y usuarios de GitHub:**
 **Luis Figueroa** — `LuisMiFiGu`
-**Luis Torres** — ``
+**Luis Torres** — `LT-2008`
 **Compatibilidad:** Linux y Windows (consola en C++)
 
 
