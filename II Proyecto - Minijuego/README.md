@@ -4,6 +4,7 @@ Nexus Maze — Modelo A
 **Integrantes y usuarios de GitHub:**
 **Luis Figueroa** — `LuisMiFiGu`
 **Luis Torres** — `LT-2008`
+
 **Compatibilidad:** Linux y Windows (consola en C++)
 
 
